@@ -16,13 +16,21 @@ Play.Catalog é um microserviço escrito em dotnet core 8.0 que fornece suporte 
 
 ## Objetivos
 
-### Módulo 1
+### Módulo 1 - Criação da API RESTful
 
 * Criar um microserviço à partir do zero, usando dotnet cli e Visual Studio Code
 * Definir as operações REST API do microserviço
 * Definir DTOs (Data transfer objects)
 * Persistir um catálogo de produtos em memória
 * Realizar tratamento de entradas inválidas
+
+### Módulo 2 - Criação do Repositório de dados
+
+* Usar repository pattern para armazenar e pesquisar dados
+* Usar banco de dados MongoDB para armazenamento de dados
+* Usar Docker para rodar a infraestrutura de serviço, como o MongoDB
+* Usar injeção de depedências
+* Usar configurações do .Net para especificar settings entre environments
   
 ## REST API Catálogo
 
