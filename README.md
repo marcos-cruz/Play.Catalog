@@ -1,1 +1,25 @@
 # Play.Catalog
+
+Play.Catalog é um microserviço escrito em dotnet core 8.0 que fornece suporte para operações de crud em um banco de dados MongoDb.
+
+## Ambiente de Desenvolvimento
+
+| TOOL                                                      | DESCRIPTION                                     |
+| :-------------------------------------------------------- | :---------------------------------------------- |
+| [Ubuntu 24.04.3 LTS](https://ubuntu.com/download/desktop) | Sistema operacional desktop                     |
+| [Visual Studio Code](https://aka.ms/vscode)               | IDE para desenvolvimento                        |
+| [.Net 8.0 SDK](https://dotnet.microsoft.com/download)     | Kit para desenvolvimento do software            |
+| [Docker](https://docs.docker.com/get-started/)            | Serivço provedor de container de infraestrutura |
+
+[Back](#playcatalog)
+
+
+## Objetivos
+
+### Módulo 1
+
+* Criar um microserviço à partir do zero, usando dotnet cli e Visual Studio Code
+* Definir as operações REST API do microserviço
+* Definir DTOs (Data transfer objects)
+* Persistir um catálogo de produtos em memória
+* Realizar tratamento de entradas inválidas
