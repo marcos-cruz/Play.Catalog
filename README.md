@@ -23,3 +23,15 @@ Play.Catalog é um microserviço escrito em dotnet core 8.0 que fornece suporte 
 * Definir DTOs (Data transfer objects)
 * Persistir um catálogo de produtos em memória
 * Realizar tratamento de entradas inválidas
+  
+## REST API Catálogo
+
+Operações definidas e que serão expostas pelo microserviço.
+
+| OPERAÇÃO | ROTA           | DESCRIÇÃO                              |
+| :------- | :------------- | :------------------------------------- |
+| GET      | api/itens      | Obtém todos os itens do catálogo       |
+| GET      | api/itens/{id} | Obtém um item do catálogo pelo seu id  |
+| POST     | api/itens      | Adiciona um novo item no catálogo      |
+| PUT      | api/itens/{id} | Altera um item do catálogo pelo seu id |
+| DELETE   | api/itens/{id} | Apaga um item do catálogo pelo seu id  |
