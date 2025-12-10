@@ -1,6 +1,46 @@
-@PlayCatalogApi_HostAddress = http://localhost:5000
+@PlayCatalogApi_HostAddress = http://localhost:5000/api/Itens
+@CatalogId = dadf8257-eb86-4461-8d54-0c0b20aa836f
 
+###
+### Obtém todos os items do catálogo
+###
 GET {{PlayCatalogApi_HostAddress}}/
 Accept: application/json
 
 ###
+### Obtém um item do catálogo pelo seu Id
+###
+GET {{PlayCatalogApi_HostAddress}}/{{CatalogId}}
+Accept: application/json
+
+###
+### Adiciona um novo item ao catálogo
+###
+POST {{PlayCatalogApi_HostAddress}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Antidote",
+    "description": "Cures poision",
+    "price": 5
+}
+
+###
+### Altera um item do catálogo pelo seu Id
+###
+PUT {{PlayCatalogApi_HostAddress}}/{{CatalogId}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Antidote",
+    "description": "Cures poision",
+    "price": 9
+}
+
+###
+### Deleta um item do catálogo pelo seu Id
+###
+DELETE {{PlayCatalogApi_HostAddress}}/{{CatalogId}}
+Accept: application/json
