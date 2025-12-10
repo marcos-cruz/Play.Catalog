@@ -22,11 +22,11 @@ namespace Play.Catalog.Api.Controllers
         }
 
         [HttpGet("{id}")]
-        public ItemDto? GetById(Guid id)
+        public ActionResult<ItemDto> GetById(Guid id)
         {
             var item = ItemDtos.FirstOrDefault(item => item.Id == id);
 
-            return item;
+            return item is null ? NotFound() : Ok(item);
         }
 
         [HttpPost]
@@ -43,6 +43,10 @@ namespace Play.Catalog.Api.Controllers
         public IActionResult Put(Guid id, UpdateItemDto updateItemDto)
         {
             var existingItem = ItemDtos.FirstOrDefault(item => item.Id == id);
+            if (existingItem is null)
+            {
+                return NotFound();
+            }
 
             var updatedItem = existingItem with
             {
@@ -62,11 +66,14 @@ namespace Play.Catalog.Api.Controllers
         public IActionResult Delete(Guid id)
         {
             var index = ItemDtos.FindIndex(item => item.Id == id);
+            if (index < 0)
+            {
+                return NotFound();
+            }
 
             ItemDtos.RemoveAt(index);
 
             return NoContent();
         }
-
     }
 }
