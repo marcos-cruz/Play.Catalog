@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 
+using Play.Catalog.Api.Mappers;
+using Play.Catalog.Api.Repositories;
 using Play.Catalog.Service;
 
 namespace Play.Catalog.Api.Controllers
@@ -8,72 +10,65 @@ namespace Play.Catalog.Api.Controllers
     [Route("api/[controller]")]
     public class ItensController : ControllerBase
     {
-        private static readonly List<ItemDto> ItemDtos = new()
-        {
-            new ItemDto(Guid.NewGuid(), "Potion", "Restores a small amount of HP", 5, DateTimeOffset.UtcNow),
-            new ItemDto(Guid.NewGuid(), "Antidote", "Cures potion", 7, DateTimeOffset.UtcNow),
-            new ItemDto(Guid.NewGuid(), "Bronze sword", "Deals a small amount of damage", 20, DateTimeOffset.UtcNow)
-        };
+        private readonly ItensRepository _itensRepository = new();
 
         [HttpGet]
-        public IEnumerable<ItemDto> Get()
+        public async Task<ActionResult<IEnumerable<ItemDto>>> GetAsync()
         {
-            return ItemDtos;
+            var itens = (await _itensRepository.GetAllAsync()).Select(item => item.AsDto());
+
+            return Ok(itens);
         }
 
         [HttpGet("{id}")]
-        public ActionResult<ItemDto> GetById(Guid id)
+        public async Task<ActionResult<ItemDto>> GetByIdAsync(Guid id)
         {
-            var item = ItemDtos.FirstOrDefault(item => item.Id == id);
+            var item = await _itensRepository.GetAsync(id);
 
-            return item is null ? NotFound() : Ok(item);
+            return item is null ? NotFound() : Ok(item.AsDto());
         }
 
         [HttpPost]
-        public ActionResult<ItemDto> Post(CreateItemDto createItemDto)
+        public async Task<ActionResult<ItemDto>> PostAsync(CreateItemDto createItemDto)
         {
-            var item = new ItemDto(Guid.NewGuid(), createItemDto.Name, createItemDto.Description, createItemDto.Price, DateTimeOffset.UtcNow);
+            var item = createItemDto.AsEntity();
 
-            ItemDtos.Add(item);
+            var created = await _itensRepository.CreateAsync(item);
 
-            return CreatedAtAction(nameof(GetById), new { id = item.Id }, item);
+            return created ? CreatedAtAction(nameof(GetByIdAsync), new { id = item.Id }, item)
+                           : BadRequest();
         }
 
         [HttpPut("{id}")]
-        public IActionResult Put(Guid id, UpdateItemDto updateItemDto)
+        public async Task<IActionResult> PutAsync(Guid id, UpdateItemDto updateItemDto)
         {
-            var existingItem = ItemDtos.FirstOrDefault(item => item.Id == id);
+            var existingItem = await _itensRepository.GetAsync(id);
             if (existingItem is null)
             {
                 return NotFound();
             }
 
-            var updatedItem = existingItem with
-            {
-                Name = updateItemDto.Name,
-                Description = updateItemDto.Description,
-                Price = updateItemDto.Price,
-            };
+            existingItem.Name = updateItemDto.Name;
+            existingItem.Description = updateItemDto.Description;
+            existingItem.Price = updateItemDto.Price;
 
-            var index = ItemDtos.FindIndex(item => item.Id == id);
+            var updated = await _itensRepository.UpdateAsync(existingItem);
 
-            ItemDtos[index] = updatedItem;
-
-            return NoContent();
+            return updated ? NoContent() : BadRequest();
         }
 
         [HttpDelete("{id}")]
-        public IActionResult Delete(Guid id)
+        public async Task<IActionResult> DeleteAsync(Guid id)
         {
-            var index = ItemDtos.FindIndex(item => item.Id == id);
-            if (index < 0)
+            var existingItem = await _itensRepository.GetAsync(id);
+            if (existingItem is null)
             {
                 return NotFound();
             }
 
-            ItemDtos.RemoveAt(index);
+            var deleted = await _itensRepository.DeleteAsync(existingItem);
 
-            return NoContent();
+            return deleted ? NoContent() : NotFound();
         }
     }
 }
