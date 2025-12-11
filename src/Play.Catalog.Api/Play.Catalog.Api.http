@@ -1,5 +1,5 @@
 @PlayCatalogApi_HostAddress = http://localhost:5000/api/Itens
-@CatalogId = dadf8257-eb86-4461-8d54-0c0b20aa836f
+@CatalogId = 8dcef57c-22e3-4074-9d1f-3d9650d5a1f5
 
 ###
 ### Obtém todos os items do catálogo
