@@ -4,7 +4,7 @@ using Play.Catalog.Api.Entities;
 
 namespace Play.Catalog.Api.Repositories
 {
-    public class ItensRepository
+    public class ItensRepository : IItensRepository
     {
         private const string _collectionName = "itens";
 
@@ -12,12 +12,8 @@ namespace Play.Catalog.Api.Repositories
 
         private readonly FilterDefinitionBuilder<Item> _filterBuilder = Builders<Item>.Filter;
 
-        public ItensRepository()
+        public ItensRepository(IMongoDatabase database)
         {
-            var mongoClient = new MongoClient("mongodb://localhost:27017");
-
-            var database = mongoClient.GetDatabase("Catalog");
-
             _dbCollection = database.GetCollection<Item>(_collectionName);
         }
 

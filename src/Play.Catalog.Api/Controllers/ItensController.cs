@@ -10,7 +10,13 @@ namespace Play.Catalog.Api.Controllers
     [Route("api/[controller]")]
     public class ItensController : ControllerBase
     {
-        private readonly ItensRepository _itensRepository = new();
+        private readonly IItensRepository _itensRepository;
+
+        public ItensController(IItensRepository itensRepository)
+        {
+            _itensRepository = itensRepository;
+        }
+
 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<ItemDto>>> GetAsync()
