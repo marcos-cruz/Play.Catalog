@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
+using Play.Catalog.Api.Entities;
 using Play.Catalog.Api.Mappers;
 using Play.Catalog.Api.Repositories;
 using Play.Catalog.Service;
@@ -10,9 +11,9 @@ namespace Play.Catalog.Api.Controllers
     [Route("api/[controller]")]
     public class ItensController : ControllerBase
     {
-        private readonly IItensRepository _itensRepository;
+        private readonly IRepository<Item> _itensRepository;
 
-        public ItensController(IItensRepository itensRepository)
+        public ItensController(IRepository<Item> itensRepository)
         {
             _itensRepository = itensRepository;
         }

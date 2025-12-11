@@ -1,6 +1,6 @@
 namespace Play.Catalog.Api.Entities
 {
-    public class Item
+    public class Item : IEntity
     {
         public Guid Id { get; set; } = Guid.NewGuid();
         public string Name { get; set; } = default!;

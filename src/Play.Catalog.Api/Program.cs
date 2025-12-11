@@ -2,6 +2,8 @@ using MongoDB.Bson.Serialization;
 using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
 
+using Play.Catalog.Api.Entities;
+
 using Play.Catalog.Api.Repositories;
 
 using Play.Catalog.Api.Settings;
@@ -39,7 +41,16 @@ builder.Services.AddSingleton(options =>
     return mongoClient.GetDatabase(serviceSettings.ServiceName);
 });
 
-builder.Services.AddSingleton<IItensRepository, ItensRepository>();
+builder.Services.AddSingleton<IRepository<Item>>(serviceProvider =>
+{
+    var database = serviceProvider.GetService<IMongoDatabase>();
+    if (database is null)
+    {
+        throw new InvalidOperationException($"No '{nameof(IMongoDatabase)}' service found in service provider.");
+    }
+
+    return new MongoRepository<Item>(database, "itens");
+});
 
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

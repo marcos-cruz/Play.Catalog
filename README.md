@@ -31,7 +31,14 @@ Play.Catalog é um microserviço escrito em dotnet core 8.0 que fornece suporte 
 * Usar Docker para rodar a infraestrutura de serviço, como o MongoDB
 * Usar injeção de depedências
 * Usar configurações do .Net para especificar settings entre environments
-  
+
+### Módulo 3 - Refatoração do Microserviço de Catálogo
+
+* Usar Postman para interagir com microserviço
+* Generalizar o repositório do ctálogo para que seja usado com qualquer entidade
+* Criar uma biblioteca de códigos reaproveitaveis por pacotes Nuget
+* Usar o Docker compose para rodar a infraestrutura de serviços
+
 ## REST API Catálogo
 
 Operações definidas e que serão expostas pelo microserviço.
