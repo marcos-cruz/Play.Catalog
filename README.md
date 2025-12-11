@@ -43,3 +43,10 @@ Operações definidas e que serão expostas pelo microserviço.
 | POST     | api/itens      | Adiciona um novo item no catálogo      |
 | PUT      | api/itens/{id} | Altera um item do catálogo pelo seu id |
 | DELETE   | api/itens/{id} | Apaga um item do catálogo pelo seu id  |
+
+
+## Executando MongoDb em Docker Container
+
+  ```powershell
+  docker run -d --rm --name mongo -p 27017:27017 -v mongodbdata:/data/db mongo
+  ```
