@@ -2,8 +2,10 @@ using Microsoft.AspNetCore.Mvc;
 
 using Play.Catalog.Api.Entities;
 using Play.Catalog.Api.Mappers;
-using Play.Catalog.Api.Repositories;
 using Play.Catalog.Service;
+using Play.Common.Repositories;
+using Play.Common.Repositories.Requests;
+using Play.Common.Repositories.Responses;
 
 namespace Play.Catalog.Api.Controllers
 {
@@ -18,19 +20,23 @@ namespace Play.Catalog.Api.Controllers
             _itensRepository = itensRepository;
         }
 
-
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ItemDto>>> GetAsync()
+        public async Task<ActionResult<PaginatedResponse<ItemDto>>> GetAsync([FromQuery] PaginatedRequest paginatedRequest)
         {
-            var itens = (await _itensRepository.GetAllAsync()).Select(item => item.AsDto());
+            var paginatedItens = await _itensRepository.GetAllAsync(paginatedRequest);
 
-            return Ok(itens);
+            var response = paginatedItens.Items.Select(item => item.AsDto())
+                                               .ToList();
+
+            var paginatedResponse = new PaginatedResponse<ItemDto>(paginatedRequest.PageNumber, paginatedRequest.PageSize, paginatedItens.TotalCount, response);
+
+            return Ok(paginatedResponse);
         }
 
         [HttpGet("{id}")]
         public async Task<ActionResult<ItemDto>> GetByIdAsync(Guid id)
         {
-            var item = await _itensRepository.GetAsync(id);
+            var item = await _itensRepository.GetByIdAsync(id);
 
             return item is null ? NotFound() : Ok(item.AsDto());
         }
@@ -49,7 +55,7 @@ namespace Play.Catalog.Api.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> PutAsync(Guid id, UpdateItemDto updateItemDto)
         {
-            var existingItem = await _itensRepository.GetAsync(id);
+            var existingItem = await _itensRepository.GetByIdAsync(id);
             if (existingItem is null)
             {
                 return NotFound();
@@ -67,12 +73,13 @@ namespace Play.Catalog.Api.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteAsync(Guid id)
         {
-            var existingItem = await _itensRepository.GetAsync(id);
+            var existingItem = await _itensRepository.GetByIdAsync(id);
             if (existingItem is null)
             {
                 return NotFound();
             }
 
+            existingItem.Deleted = true;
             var deleted = await _itensRepository.DeleteAsync(existingItem);
 
             return deleted ? NoContent() : NotFound();

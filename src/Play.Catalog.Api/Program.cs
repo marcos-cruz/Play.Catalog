@@ -1,6 +1,5 @@
 using Play.Catalog.Api.Entities;
-
-using Play.Catalog.Api.Repositories;
+using Play.Common.Repositories.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
