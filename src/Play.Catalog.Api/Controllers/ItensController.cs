@@ -80,7 +80,7 @@ namespace Play.Catalog.Api.Controllers
             }
 
             existingItem.Deleted = true;
-            var deleted = await _itensRepository.DeleteAsync(existingItem);
+            var deleted = await _itensRepository.UpdateAsync(existingItem);
 
             return deleted ? NoContent() : NotFound();
         }
