@@ -1,3 +1,5 @@
+using MassTransit;
+
 using Microsoft.AspNetCore.Mvc;
 
 using Play.Catalog.Api.Entities;
@@ -14,10 +16,12 @@ namespace Play.Catalog.Api.Controllers
     public class ItensController : ControllerBase
     {
         private readonly IRepository<Item> _itensRepository;
+        private readonly IPublishEndpoint _publishEndpoint;
 
-        public ItensController(IRepository<Item> itensRepository)
+        public ItensController(IRepository<Item> itensRepository, IPublishEndpoint publishEndpoint)
         {
             _itensRepository = itensRepository;
+            _publishEndpoint = publishEndpoint;
         }
 
         [HttpGet]
@@ -52,6 +56,8 @@ namespace Play.Catalog.Api.Controllers
             {
                 var catalogItemCreated = item.AsCatalogItemCreated();
 
+                await _publishEndpoint.Publish(catalogItemCreated);
+
                 return CreatedAtAction(nameof(GetByIdAsync), new { id = item.Id }, item);
             }
 
@@ -77,6 +83,8 @@ namespace Play.Catalog.Api.Controllers
             {
                 var catalogItemUpdated = item.AsCatalogItemUpdated();
 
+                await _publishEndpoint.Publish(catalogItemUpdated);
+
                 return NoContent();
             }
 
@@ -99,6 +107,8 @@ namespace Play.Catalog.Api.Controllers
             if (deleted)
             {
                 var catalogItemDeleted = item.AsCatalogItemDeleted();
+
+                await _publishEndpoint.Publish(catalogItemDeleted);
 
                 return NoContent();
             }
