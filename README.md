@@ -39,6 +39,16 @@ Play.Catalog é um microserviço escrito em dotnet core 8.0 que fornece suporte 
 * Criar uma biblioteca de códigos reaproveitaveis por pacotes Nuget
 * Usar o Docker compose para rodar a infraestrutura de serviços
 
+### Módulo 4 - Comunicação Assíncrona entre Microservices
+
+* Noções básicas de comunicação assíncrona
+* Autonomia de microsserviços e SLA
+* Usar um message broker para propagação assíncrona de dados
+* Configurar RabbitMQ via Docker Compose.
+* Publicar mensagens para RabbiMQ via MassTransit
+* Consumir mensagens do RabbitMQ
+* Implementar consistência eventual de dados
+
 ## REST API Catálogo
 
 Operações definidas e que serão expostas pelo microserviço.

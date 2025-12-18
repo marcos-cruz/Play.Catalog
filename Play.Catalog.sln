@@ -7,6 +7,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{45CC255E-BBF
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Play.Catalog.Api", "src\Play.Catalog.Api\Play.Catalog.Api.csproj", "{5C73FC63-7AAE-4B09-AAC1-AACC5DE604B0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Play.Catalog.Contracts", "src\Play.Catalog.Contracts\Play.Catalog.Contracts.csproj", "{F7A48A13-9F54-47B2-ACBC-10BFFF2A4109}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -20,8 +22,13 @@ Global
 		{5C73FC63-7AAE-4B09-AAC1-AACC5DE604B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5C73FC63-7AAE-4B09-AAC1-AACC5DE604B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5C73FC63-7AAE-4B09-AAC1-AACC5DE604B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F7A48A13-9F54-47B2-ACBC-10BFFF2A4109}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F7A48A13-9F54-47B2-ACBC-10BFFF2A4109}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F7A48A13-9F54-47B2-ACBC-10BFFF2A4109}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F7A48A13-9F54-47B2-ACBC-10BFFF2A4109}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{5C73FC63-7AAE-4B09-AAC1-AACC5DE604B0} = {45CC255E-BBF5-4C24-9A95-61A36909FDB8}
+		{F7A48A13-9F54-47B2-ACBC-10BFFF2A4109} = {45CC255E-BBF5-4C24-9A95-61A36909FDB8}
 	EndGlobalSection
 EndGlobal
