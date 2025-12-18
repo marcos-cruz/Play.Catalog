@@ -48,41 +48,62 @@ namespace Play.Catalog.Api.Controllers
 
             var created = await _itensRepository.CreateAsync(item);
 
-            return created ? CreatedAtAction(nameof(GetByIdAsync), new { id = item.Id }, item)
-                           : BadRequest();
+            if (created)
+            {
+                var catalogItemCreated = item.AsCatalogItemCreated();
+
+                return CreatedAtAction(nameof(GetByIdAsync), new { id = item.Id }, item);
+            }
+
+            return BadRequest();
         }
 
         [HttpPut("{id}")]
         public async Task<IActionResult> PutAsync(Guid id, UpdateItemDto updateItemDto)
         {
-            var existingItem = await _itensRepository.GetByIdAsync(id);
-            if (existingItem is null)
+            var item = await _itensRepository.GetByIdAsync(id);
+            if (item is null)
             {
                 return NotFound();
             }
 
-            existingItem.Name = updateItemDto.Name;
-            existingItem.Description = updateItemDto.Description;
-            existingItem.Price = updateItemDto.Price;
+            item.Name = updateItemDto.Name;
+            item.Description = updateItemDto.Description;
+            item.Price = updateItemDto.Price;
 
-            var updated = await _itensRepository.UpdateAsync(existingItem);
+            var updated = await _itensRepository.UpdateAsync(item);
 
-            return updated ? NoContent() : BadRequest();
+            if (updated)
+            {
+                var catalogItemUpdated = item.AsCatalogItemUpdated();
+
+                return NoContent();
+            }
+
+            return BadRequest();
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteAsync(Guid id)
         {
-            var existingItem = await _itensRepository.GetByIdAsync(id);
-            if (existingItem is null)
+            var item = await _itensRepository.GetByIdAsync(id);
+            if (item is null)
             {
                 return NotFound();
             }
 
-            existingItem.Deleted = true;
-            var deleted = await _itensRepository.UpdateAsync(existingItem);
+            item.Deleted = true;
 
-            return deleted ? NoContent() : NotFound();
+            var deleted = await _itensRepository.UpdateAsync(item);
+
+            if (deleted)
+            {
+                var catalogItemDeleted = item.AsCatalogItemDeleted();
+
+                return NoContent();
+            }
+
+            return NotFound();
         }
     }
 }
