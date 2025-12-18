@@ -67,3 +67,9 @@ Operações definidas e que serão expostas pelo microserviço.
   ```powershell
   docker run -d --rm --name mongo -p 27017:27017 -v mongodbdata:/data/db mongo
   ```
+
+## Acessando Portal RabbitMQ
+
+Para acessar o [RabbitMQ](https://www.rabbitmq.com/) em localhost, abrir no browser este endpoint `http://localhost:15672/` com as credenciais guest e guest.
+
+![Portal RabbitMQ](./docs/rabbitmq-portal.png)
