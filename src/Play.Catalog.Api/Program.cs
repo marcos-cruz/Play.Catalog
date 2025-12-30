@@ -1,9 +1,7 @@
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-
 using Play.Catalog.Api.Entities;
+using Play.Common.Identity;
 using Play.Common.MassTransit.Extensions;
 using Play.Common.Repositories.Extensions;
-using Play.Common.Settings;
 
 var builder = WebApplication.CreateBuilder(args);
 const string AllowedOriginSetting = "AllowedOrigin";
@@ -15,19 +13,6 @@ builder.Services.Configure<RouteOptions>(options =>
     options.LowercaseUrls = true;
 });
 
-var serviceSettings = builder.Configuration.GetSection(nameof(ServiceSettings)).Get<ServiceSettings>();
-if (serviceSettings is null)
-{
-    throw new InvalidOperationException($"No '{nameof(ServiceSettings)}' section found in configuration.");
-}
-
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-                .AddJwtBearer(options =>
-                {
-                    options.Authority = "https://localhost:5003";
-                    options.Audience = serviceSettings.ServiceName;
-                });
-
 builder.Services.AddControllers(options =>
 {
     options.SuppressAsyncSuffixInActionNames = false;
@@ -35,7 +20,8 @@ builder.Services.AddControllers(options =>
 
 builder.Services.AddMongoDb()
                 .AddMongoRepository<Item>("itens")
-                .AddMassTransitWithRabbitMQ();
+                .AddMassTransitWithRabbitMQ()
+                .AddJwtBearerAuthentication();
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
