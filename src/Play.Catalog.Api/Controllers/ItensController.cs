@@ -1,5 +1,7 @@
 using MassTransit;
 
+using Microsoft.AspNetCore.Authorization;
+
 using Microsoft.AspNetCore.Mvc;
 
 using Play.Catalog.Api.Entities;
@@ -13,6 +15,7 @@ namespace Play.Catalog.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class ItensController : ControllerBase
     {
         private readonly IRepository<Item> _itensRepository;
