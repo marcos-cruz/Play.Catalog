@@ -1,4 +1,6 @@
+using Play.Catalog.Api;
 using Play.Catalog.Api.Entities;
+using Play.Catalog.Contracts;
 using Play.Common.Identity;
 using Play.Common.MassTransit.Extensions;
 using Play.Common.Repositories.Extensions;
@@ -22,6 +24,21 @@ builder.Services.AddMongoDb()
                 .AddMongoRepository<Item>("itens")
                 .AddMassTransitWithRabbitMQ()
                 .AddJwtBearerAuthentication();
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(Policies.Read, policy =>
+    {
+        policy.RequireRole("Admin");
+        policy.RequireClaim("scope", "catalog.readaccess", "catalog.fullaccess");
+    });
+
+    options.AddPolicy(Policies.Write, policy =>
+    {
+        policy.RequireRole("Admin");
+        policy.RequireClaim("scope", "catalog.writeaccess", "catalog.fullaccess");
+    });
+});
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();

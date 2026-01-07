@@ -15,7 +15,6 @@ namespace Play.Catalog.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize]
     public class ItensController : ControllerBase
     {
         private readonly IRepository<Item> _itensRepository;
@@ -28,6 +27,7 @@ namespace Play.Catalog.Api.Controllers
         }
 
         [HttpGet]
+        [Authorize(Policies.Read)]
         public async Task<ActionResult<PaginatedResponse<ItemDto>>> GetAsync([FromQuery] PaginatedRequest paginatedRequest)
         {
             var paginatedItens = await _itensRepository.GetAllAsync(paginatedRequest);
@@ -41,6 +41,7 @@ namespace Play.Catalog.Api.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize(Policies.Read)]
         public async Task<ActionResult<ItemDto>> GetByIdAsync(Guid id)
         {
             var item = await _itensRepository.GetByIdAsync(id);
@@ -49,6 +50,7 @@ namespace Play.Catalog.Api.Controllers
         }
 
         [HttpPost]
+        [Authorize(Policies.Write)]
         public async Task<ActionResult<ItemDto>> PostAsync(CreateItemDto createItemDto)
         {
             var item = createItemDto.AsEntity();
@@ -68,6 +70,7 @@ namespace Play.Catalog.Api.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Policies.Write)]
         public async Task<IActionResult> PutAsync(Guid id, UpdateItemDto updateItemDto)
         {
             var item = await _itensRepository.GetByIdAsync(id);
@@ -95,6 +98,7 @@ namespace Play.Catalog.Api.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Policies.Write)]
         public async Task<IActionResult> DeleteAsync(Guid id)
         {
             var item = await _itensRepository.GetByIdAsync(id);
